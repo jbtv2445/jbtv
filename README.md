@@ -1,39 +1,39 @@
 # JBIPTVplayer
 
-A remote-friendly IPTV player for compatible Android TV and Fire TV devices. Add your own M3U playlist or provider login to browse live channels, movies and series.
+An IPTV player for compatible Android TV and Fire TV devices. Fresh installations open a checked public UK live-channel playlist automatically. Custom M3U playlists and provider login remain available.
 
 ## Download
 
-[Download JBIPTVplayer APK](https://github.com/jbtv2445/jbtv/releases/latest/download/JBIPTVplayer.apk)
+**Downloader code: 5279028**
 
-[Releases, checksums and source downloads](https://github.com/jbtv2445/jbtv/releases)
+[Download APK](https://github.com/jbtv2445/jbtv/releases/latest/download/JBIPTVplayer.apk) · [Release notes, checksums and full application source](https://github.com/jbtv2445/jbtv/releases/latest)
 
-Version 0.4.3 beta. ARMv7 APK for Android 6 or newer. Fire OS 5, Vega OS and 64-bit-only Android devices are unsupported. Tested in an Android TV emulator; physical Fire TV testing is still needed.
+Version **0.4.5 beta**, ARMv7, Android 6 or newer. Fire OS 5, Vega OS and 64-bit-only Android devices are unsupported. Install over the existing version to retain your saved source and preferences.
 
-## Downloader
+## UK channels
 
-Enter this address in Downloader:
+New installations open the UK library without a login. Existing saved sources remain selected after updating. To replace yours with the UK list, choose **Source & settings → Edit / replace source → Watch UK channels**. Only one source is saved at a time; keep your provider details if you plan to switch back.
 
-`https://github.com/jbtv2445/jbtv/releases/latest/download/JBIPTVplayer.apk`
+The snapshot contains **236 video stream entries**, including regional variants and alternative feeds. All 377 unique URL/header combinations across three public lists received short decode tests on the development computer. Ten passing entries are sports-labelled, including FIFA+, Red Bull TV, DAZN Combat and talkSPORT. **No Sky-labelled stream passed. This is not a working Sky Sports or Sky Cinema package.**
 
-Download, install and open the app. Allow Downloader to install unknown apps if prompted.
+[UK playlist](https://github.com/jbtv2445/jbtv/releases/latest/download/JBIPTV-UK-tested.m3u) · [Test report](https://github.com/jbtv2445/jbtv/releases/latest/download/UK-channel-test-report.txt)
 
-## First launch
+Sources: [iptv-org](https://github.com/iptv-org/iptv), [Free-TV](https://github.com/Free-TV/IPTV), [dearbulut](https://github.com/dearbulut/iptv). Streams play directly from the listed hosts. Availability can change. A playback pass does not establish channel identity or redistribution rights.
 
-New installations open a blank sign-in screen. The welcome recording plays once, with Stop welcome and Replay welcome buttons. It stops when you connect or leave the screen.
+## Your own source
 
-Choose M3U playlist or Provider login and enter your own details. No account, playlist, cached catalogue, channels or subscription is included. Each user’s source and library are saved encrypted on their own device.
+Use **Source & settings → Edit / replace source** for your own M3U URL or Xtream-compatible provider login. The welcome recording plays on that screen with Stop and Replay controls. No private provider account or cached catalogue is bundled. Your saved source and library are encrypted on your device.
 
-## Features
+## Features and testing
 
-- Live TV with UK-labelled channels first.
-- Movies, series, categories, search and favourites.
-- Playback resume and episode selection.
-- Built-in VLC and ExoPlayer with engine switching.
-- Local welcome audio on the sign-in screen.
+- Live TV, categories, search and favourites.
+- Movies, series, episodes and resume when supplied by your source.
+- Built-in ExoPlayer and VLC with engine switching and stalled-playback recovery.
+- Public playlist User-Agent/Referer support.
+- 42 unit tests and 7 Android interface/integration tests passed. Automatic UK startup and BBC One, FIFA+ and Red Bull TV playback were checked in the Android TV emulator.
 
-EPG, catch-up and recording are not available in this beta. Playback depends on the source and device. The app has no developer ads or analytics.
+The full list has not been tested on physical Firestick hardware. EPG, catch-up, recording and multiple saved profiles remain unavailable. No developer ads or analytics.
 
-## Source
+## Application source
 
-The release includes the source archive, build instructions and third-party licence notices. Private signing keys and developer credentials are excluded.
+Download **JBIPTVplayer-0.4.5-source.zip** from the release attachments for the complete application source, build instructions and licence notices. GitHub’s automatically generated source archives contain this repository README only. Private signing keys and developer credentials are excluded.
