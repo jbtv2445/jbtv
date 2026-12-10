@@ -1,32 +1,62 @@
 # JBIPTVplayer
 
-An IPTV player for compatible Android TV and Fire TV devices. Version **0.4.8 beta**.
+Native Android TV / Fire TV IPTV player. **Version 0.4.9 beta**.
 
 ## Download
 
 **Downloader code: 5279028**
 
-[Download APK](https://github.com/jbtv2445/jbtv/releases/latest/download/JBIPTVplayer.apk) · [Latest release, source and checksums](https://github.com/jbtv2445/jbtv/releases/latest)
+[Download the Fire TV APK](https://github.com/jbtv2445/jbtv/releases/latest/download/JBIPTVplayer.apk) · [Latest release](https://github.com/jbtv2445/jbtv/releases/latest)
 
-Install over the existing app to retain your saved source and preferences. Do not uninstall first.
+Install over the existing app to keep your saved source and preferences. The application ID and signing key are unchanged. Do not uninstall first.
 
-## Updated interface
+## New in 0.4.9
 
-- New charcoal sign-in screen, actual JB IPTV logo and animated red/pink lighting.
-- **ElevenLabs audio, autoplay and the replay button are removed.**
-- Fresh installs open the sign-in screen. Add your own M3U URL or Xtream-compatible provider account. Existing saved sources reconnect normally.
-- Embedded TV Guide with categories, channel list, programme information and preview playback. Select a channel again for fullscreen.
-- Matching Movies and Series libraries with category navigation, poster grids, image caching, details and episodes.
-- Improved title spacing and remote navigation.
+- **Continue Watching** on Home for unfinished films and episodes; resume from the saved position when opening them again.
+- **Saved playlists** in Settings: add, switch, edit and remove multiple M3U playlists or provider logins. The last selected playlist reconnects after restarting the app. Favourites and viewing progress stay separate by source.
+- **Manage categories** in TV Guide, Movies and Series: pin favourites to the top, hide categories, search the list and show hidden categories again. Choices are stored per source and section. Hidden groups are excluded from the section's All/search results.
+- **Clean fullscreen live TV**: the channel label and controls fade after two seconds. Remote Select or a tap reveals them; Back returns to the guide without opening another stream.
+- Settings and Favourites use the same navigation header as TV Guide, Movies and Series. Missing channel artwork displays TV.
+- Home shows the connected provider username and expiry when supplied. Plain M3U lists without account metadata show the playlist label and Expiry: Not supplied.
+- Credits: Developed by Liam Humphreys and Joe Barrow.
 
-No developer login, private relay, cached provider catalogue, personal photograph or welcome recording is included. Your saved source and library are encrypted on your device. Content and availability depend on your source.
+The charcoal sign-in screen, animated lighting and silent startup from 0.4.8 remain. Personal profile pictures and greeting screens are not included.
 
-## Playback and compatibility
+No developer login, private channel relay, cached provider catalogue, welcome recording or personal photograph is included in this release. Content comes from the user's source; a subscription or access rights may be required by that source.
 
-Built-in ExoPlayer and VLC, with engine switching and stalled-playback recovery. The release APK is ARMv7, Android API 23 or newer, for compatible Android-based Fire TV devices. Fire OS 5, Vega OS and 64-bit-only Android devices are unsupported.
+## Features
 
-Physical Firestick performance still requires device testing. Catch-up, recording, DRM configuration, multiple saved profiles and automatic app updates are not included.
+M3U and provider-login forms, encrypted saved credentials/library, categories, search, favourites, movie details and resume, seasons and episodes, and manual next-episode playback. Metadata and programme schedules depend on what the source supplies. The header includes the device clock, weather status and device-appropriate control hints.
 
-## Application source
+Playback uses Media3/ExoPlayer and embedded LibVLC. Automatic mode uses ExoPlayer for live TV and VLC for movies/episodes. The player/settings provide engine switching and startup/stall recovery. Unsupported codecs and unavailable provider endpoints can still prevent playback.
 
-Download **JBIPTVplayer-0.4.8-source.zip** from the release attachments for the complete application source, build instructions and licence notices. GitHub's automatic source archives contain this repository README only. Private signing keys, passwords and developer credentials are excluded.
+## TV controls
+
+Use the D-pad and OK to navigate. Back returns to the previous screen. Hold OK or press Menu on a library item to save it to Favourites. Play/Pause controls playback. Settings lets you manage saved playlists, refresh the library and select the playback engine. Use Manage above a category list, or hold OK / press Menu on a category, to pin or hide it.
+
+## Compatibility and limits
+
+This APK targets ARMv7 devices with Android API 23 or newer, including compatible Android-based Fire TV devices. It is not a Vega OS app and does not support Fire OS 5 or 64-bit-only Android devices. The PC emulator uses a separate x86 build.
+
+Physical Firestick animation performance and broader provider/codec compatibility still need device testing. The player does not provide catch-up, recording, DRM configuration, personal profiles or automatic app updates. Very large catalogues remain constrained by device memory and provider response times.
+
+## Source and build
+
+Download **JBIPTVplayer-0.4.9-source.zip** from the release assets for the full application source and licence notices. The repository's automatic source archives contain the release README; use the named application source attachment.
+
+Use JDK 17, Android SDK Platform 36 and the bundled Gradle 8.11.1 wrapper. AGP is 8.10.1; Media3 is 1.9.3 and LibVLC is 3.7.8.
+
+```powershell
+.\gradlew.bat testDebugUnitTest lintRelease assembleDebug
+.\gradlew.bat assembleRelease -PtargetAbi=armeabi-v7a
+```
+
+Release signing reads `JB_KEYSTORE` and `JB_STORE_PASSWORD`; use your own signing key for forks. The signing key, passwords, local.properties and build caches are excluded from the source archive. The application ID remains `com.joebarrows.iptvplayer` so existing installations can update in place.
+
+Use `-PisolatedTests` for a separate `.validation` debug app. Test fixtures use fictional credentials and generated media. The opt-in `localSkyPreview` development branch is never enabled in the public APK; no local preview flags are used for the published build.
+
+## Validation and licences
+
+Unit tests cover parsing, provider authentication, catalogue organisation, caching and metadata. Android emulator checks cover saved-login migration and switching, source-scoped progress, resume and next-episode playback, category hiding/pinning/recovery, and fullscreen controls, touch/remote input and player lifecycle. See the attached validation report for this build; emulator checks do not establish physical-device performance.
+
+UI patterns and provider flow were adapted from the Apache-2.0 project [SERFF/iptv-app](https://github.com/SERFF/iptv-app). The Android UI, JB artwork, background animation and source integration have been changed for this player. Retained notices are in `third_party`, `REFERENCE-NOTES.md` and the app's open-source licences screen.
