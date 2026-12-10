@@ -1,6 +1,6 @@
 # JBIPTVplayer
 
-Native Android TV / Fire TV IPTV player. **Version 0.4.9 beta**.
+Native Android TV / Fire TV IPTV player. **Version 0.4.10 beta**.
 
 ## Download
 
@@ -10,7 +10,14 @@ Native Android TV / Fire TV IPTV player. **Version 0.4.9 beta**.
 
 Install over the existing app to keep your saved source and preferences. The application ID and signing key are unchanged. Do not uninstall first.
 
-## New in 0.4.9
+## New in 0.4.10
+
+- Provider sign-in loads live channels without waiting for the complete movie and series catalogue. Movies and series load by category when opened.
+- Favourites saved while browsing have separate encrypted metadata, so they remain available after restarting without a full VOD import.
+- Existing saved library snapshots, account settings and Continue Watching progress are retained. Plain M3U imports keep their existing behaviour.
+- Fixed an ExoPlayer crash caused by a callback releasing the same player again while its view was being detached.
+
+## Included from 0.4.9
 
 - **Continue Watching** on Home for unfinished films and episodes; resume from the saved position when opening them again.
 - **Saved playlists** in Settings: add, switch, edit and remove multiple M3U playlists or provider logins. The last selected playlist reconnects after restarting the app. Favourites and viewing progress stay separate by source.
@@ -42,7 +49,7 @@ Physical Firestick animation performance and broader provider/codec compatibilit
 
 ## Source and build
 
-Download **JBIPTVplayer-0.4.9-source.zip** from the release assets for the full application source and licence notices. The repository's automatic source archives contain the release README; use the named application source attachment.
+Download **JBIPTVplayer-0.4.10-source.zip** from the release assets for the full application source and licence notices. The repository's automatic source archives contain the release README; use the named application source attachment.
 
 Use JDK 17, Android SDK Platform 36 and the bundled Gradle 8.11.1 wrapper. AGP is 8.10.1; Media3 is 1.9.3 and LibVLC is 3.7.8.
 
